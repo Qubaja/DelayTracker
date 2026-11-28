@@ -25,4 +25,7 @@ public class StopService {
         return stopRepository.findByGtfsStopId(gtfsStopId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Stop not found"));
     }
+    public List<Stop> searchStopsByName(String name){
+       return stopRepository.findByNameContainingIgnoreCase(name); 
+    }
 }
