@@ -1,6 +1,9 @@
 package io.github.qubaja.delaytrackerbackend.controller;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,8 +22,9 @@ public class StopController {
     }
 
     @GetMapping("")
-    public List<Stop> getStops() {
-        return stopService.getAllStops();
+    public Page<Stop> getStops(
+            @PageableDefault(size = 25, sort = { "id", "name" }, direction = Sort.Direction.DESC) Pageable pageable) {
+        return stopService.getAllStops(pageable);
     }
 
     @GetMapping("/{gtfsStopId}")
@@ -30,7 +34,8 @@ public class StopController {
     }
 
     @GetMapping("/search")
-    public List<Stop> findByName(@RequestParam String name) {
-        return stopService.searchStopsByName(name);
+    public Page<Stop> findByName(@RequestParam String name,
+            @PageableDefault(size = 25, sort = { "id", "name" }, direction = Sort.Direction.DESC) Pageable pageable) {
+        return stopService.searchStopsByName(name, pageable);
     }
 }
